@@ -309,3 +309,12 @@ matches:
 
   - trigger: ";;w"
     replace: "ward"
+
+  - trigger: ";nrtc"
+    replace: "npm run typecheck"
+
+  - trigger: ";nrtu"
+    replace: "npm run test:unit"
+
+  - trigger: ";nrti"
+    replace: "npm run test:integration"
