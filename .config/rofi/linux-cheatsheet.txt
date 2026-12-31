@@ -81,4 +81,13 @@ vim paste from register | C-r<register>
 qmk flash kb | qmk flash -kb keychron/k9_max/ansi/rgb -km kb_06_mouse_movement
 disk usage display largest 40 dirs | sudo du -ah /home/lewis/ | sort -rh | head -n 40
 disk usage display largest 40 dirs from / | sudo du -axh / | sort -rh | head -n 40
+docker list running container | docker ps
+docker list all containers (including stopped) | docker ps -a
+docker list all docker compose projects | docker compose ls -a
+docker follow live logs	| docker logs -f container
+docker show last 100 log lines | docker logs --tail 100 container
+docker compose start project | docker compose up -d
+docker compose list all projects | docker compose ls -a
+docker open shell inside container	docker exec -it container sh
+git create empty commit | git commit --allow-empty -m "MARKER: before cleanup"
 
