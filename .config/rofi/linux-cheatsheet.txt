@@ -90,4 +90,5 @@ docker compose start project | docker compose up -d
 docker compose list all projects | docker compose ls -a
 docker open shell inside container	docker exec -it container sh
 git create empty commit | git commit --allow-empty -m "MARKER: before cleanup"
-
+git log main..HEAD --oneline | print all git commits back to main
+git log -8 --oneline | print last X git commits 
