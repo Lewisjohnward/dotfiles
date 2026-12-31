@@ -42,9 +42,6 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { silent = true })
 -- Key cursor in place when moving following line up
 vim.keymap.set("n", "J", "mzJ`z")
 
--- Point Neotree at current dir
-vim.api.nvim_set_keymap("n", "<leader>e", ":Neotree reveal dir=./<CR>", { noremap = true, silent = true })
-
 -- Prevent overwriting sys clipboard when deleting textjo
 -- vim.keymap.set("n", "dd", '"_dd', { noremap = true, silent = true })
 -- vim.keymap.set("n", "d", '"_d', { noremap = true, silent = true })
