@@ -111,9 +111,15 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
+      "nvim-neotest/nvim-nio",
+      "lewis6991/async.nvim",
     },
     lazy = false,
     opts = {},
     config = function() require("refactoring").setup {} end,
+  },
+  {
+    "stevearc/aerial.nvim",
+    tag = "v4.0.0",
   },
 }
