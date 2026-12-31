@@ -71,7 +71,7 @@ return {
               return "vitest.integration.config.ts"
             end
 
-            return "vitest.unit.integration.ts"
+            return "vitest.unit.config.ts"
           end,
 
           cwd = function() return vim.fn.getcwd() end,
