@@ -534,3 +534,4 @@ alias "tfd"="terraform destroy -auto-approve"
 
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/Downloads/android-studio/bin:$PATH"
+. "$HOME/.cargo/env"
