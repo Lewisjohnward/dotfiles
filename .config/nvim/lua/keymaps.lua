@@ -269,3 +269,69 @@ vim.keymap.set("n", "<leader>wj", "<C-w>J", {
 vim.keymap.set("n", "<Leader>ob", "<Cmd>Tsc<CR>", {
   desc = "TypeScript build check",
 })
+
+-- Yank current file's absolute path to system clipboard
+vim.keymap.set("n", "<leader>yp", function()
+  local path = vim.fn.expand "%:p"
+  vim.fn.setreg("+", path)
+  vim.notify("Yanked file path to clipboard", vim.log.levels.INFO)
+end, {
+  noremap = true,
+  silent = true,
+  desc = "Yank current file path",
+})
+
+-- Create a new file in the current file's directory
+vim.keymap.set("n", "<leader>of", function()
+  local dir = vim.fn.expand "%:p:h"
+
+  if dir == "" or dir == "." then dir = vim.fn.getcwd() end
+
+  vim.ui.input({ prompt = "New file: " }, function(filename)
+    if not filename or filename == "" then return end
+
+    local path = dir .. "/" .. filename
+
+    vim.cmd("edit " .. vim.fn.fnameescape(path))
+  end)
+end, {
+  noremap = true,
+  silent = true,
+  desc = "Create file in current directory",
+})
+
+-- Duplicate current file in the same directory
+vim.keymap.set("n", "<leader>oF", function()
+  local current_file = vim.fn.expand "%:p"
+
+  if current_file == "" then
+    vim.notify("No file is currently open", vim.log.levels.WARN)
+    return
+  end
+
+  local dir = vim.fn.expand "%:p:h"
+  local filename = vim.fn.expand "%:t"
+
+  vim.ui.input({ prompt = "Copy file as: ", default = filename }, function(new_name)
+    if not new_name or new_name == "" then return end
+
+    local new_path = dir .. "/" .. new_name
+
+    if vim.fn.filereadable(new_path) == 1 then
+      vim.notify("File already exists!", vim.log.levels.ERROR)
+      return
+    end
+
+    local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+
+    vim.fn.writefile(lines, new_path)
+
+    vim.cmd("edit " .. vim.fn.fnameescape(new_path))
+
+    vim.notify("Created copy: " .. new_name, vim.log.levels.INFO)
+  end)
+end, {
+  noremap = true,
+  silent = true,
+  desc = "Duplicate current file",
+})
